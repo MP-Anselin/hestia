@@ -79,3 +79,27 @@ def test_index_persists_to_disk(tmp_path: Path, demo_dir: Path) -> None:
         index.ingest(iter_documents(demo_dir))
     with DocumentIndex(db) as reopened:
         assert reopened.spaces() == ["family", "household", "school", "travel"]
+
+
+def test_excerpt_is_the_matching_passage_not_a_title_only_match(
+    demo_index: DocumentIndex,
+) -> None:
+    # The Catalan water bill only shares the English title with this query.
+    # The excerpt must be its first chunk, which holds the amount, not the
+    # shorter closing paragraph that happens to rank higher on the title alone.
+    hit = demo_index.search("water bill", user="alex", policy=DEMO_POLICY)[0]
+    assert hit.path == "household/water_bill_2026_10_ca.md"
+    assert "38,60 euros" in hit.text
+
+
+def test_excerpt_prefers_the_chunk_whose_text_matches(tmp_path: Path) -> None:
+    body = (
+        "Opening paragraph about nothing.\n\n"
+        + "filler " * 60
+        + "\n\nThe garage code is in the drawer."
+    )
+    doc = Document("household/notes.md", "House notes", "household", "en", body)
+    with DocumentIndex(max_chars=80) as index:
+        index.ingest([doc])
+        hit = index.search("garage", user="alex", policy=DEMO_POLICY)[0]
+    assert "garage code" in hit.text

@@ -139,10 +139,14 @@ class DocumentIndex:
         spaces: frozenset[str] | None = None,
         limit: int = 5,
     ) -> list[SearchHit]:
-        """Rank chunks for ``query`` within the spaces ``user`` may read.
+        """Rank documents for ``query`` within the spaces ``user`` may read.
 
         The space filter is applied inside the SQL query, so chunks from other
-        spaces are never read. Only the best chunk of each document is kept.
+        spaces are never read. A document is ranked by its best chunk, title
+        included. The excerpt shown is the chunk whose own text matches best,
+        or the document's first chunk when only the title matched. Without
+        this, a short chunk that only shares the document title would be
+        shown instead of the passage that holds the answer.
         """
         allowed = policy.resolve(user, spaces)
         match = build_match_query(query)
@@ -151,24 +155,30 @@ class DocumentIndex:
         placeholders = ", ".join("?" for _ in allowed)
         rows = self._conn.execute(
             f"""
-            SELECT d.title, d.space, d.path, c.text, bm25(chunks, 1.0, 2.0) AS score
+            SELECT d.title, d.space, d.path, c.text, c.position,
+                   bm25(chunks, 1.0, 2.0) AS score,
+                   bm25(chunks, 1.0, 0.0) AS body_score
             FROM chunks AS c
             JOIN documents AS d ON d.id = c.document_id
             WHERE chunks MATCH ? AND c.space IN ({placeholders})
-            ORDER BY score
-            LIMIT ?
             """,
-            (match, *sorted(allowed), limit * 4),
+            (match, *sorted(allowed)),
         ).fetchall()
 
-        hits: list[SearchHit] = []
-        seen: set[str] = set()
-        for title, space, path, text, score in rows:
-            if path in seen:
-                continue
-            seen.add(path)
-            # bm25() is lower-is-better and negative; flip it for readability.
-            hits.append(SearchHit(title, space, path, text, round(-score, 3)))
-            if len(hits) == limit:
-                break
-        return hits
+        # Per document: best overall score, and the best excerpt.
+        # bm25() is lower-is-better (negative); 0.0 means "no match in that column".
+        best_score: dict[str, float] = {}
+        excerpt: dict[str, tuple[float, int, str]] = {}
+        meta: dict[str, tuple[str, str]] = {}
+        for title, space, path, text, position, score, body_score in rows:
+            meta[path] = (title, space)
+            best_score[path] = min(score, best_score.get(path, 0.0))
+            candidate = (body_score, int(position), text)
+            if path not in excerpt or candidate[:2] < excerpt[path][:2]:
+                excerpt[path] = candidate
+
+        ranked = sorted(best_score, key=lambda path: (best_score[path], path))[:limit]
+        return [
+            SearchHit(*meta[path], path, excerpt[path][2], round(-best_score[path], 3))
+            for path in ranked
+        ]
