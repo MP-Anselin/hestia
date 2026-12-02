@@ -20,6 +20,6 @@ test:
 check: lint typecheck test
 
 demo:
-	$(PYTHON) -m home_ai generate
-	$(PYTHON) -m home_ai ingest
-	$(PYTHON) -m home_ai search "water bill" --user alex
+	$(PYTHON) -m hestia generate
+	$(PYTHON) -m hestia ingest
+	$(PYTHON) -m hestia search "water bill" --user alex

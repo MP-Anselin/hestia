@@ -1,6 +1,6 @@
 import pytest
 
-from home_ai.rag.chunking import chunk_text
+from hestia.rag.chunking import chunk_text
 
 
 def test_short_text_is_one_chunk() -> None:

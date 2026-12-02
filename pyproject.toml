@@ -1,5 +1,5 @@
 [project]
-name = "home-ai"
+name = "hestia"
 version = "0.1.0"
 description = "A local-first home AI assistant: document search by space, query routing, fictional test data."
 readme = "README.md"

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from home_ai.rag.documents import iter_documents, parse_document
+from hestia.rag.documents import iter_documents, parse_document
 
 
 def test_header_sets_title_space_and_language() -> None:

@@ -1,4 +1,7 @@
-# home-ai
+# Hestia
+
+*In Greek myth, Hestia is the goddess of the hearth and the home: she keeps the fire at the
+centre of the house and looks after the family.*
 
 A local-first AI assistant for a household, written in Python.
 
@@ -41,9 +44,9 @@ Built today: router, loader, chunker, SQLite FTS5 index, access policy, generato
 Python 3.12 and nothing else: the runtime uses only the standard library.
 
 ```bash
-PYTHONPATH=src python3.12 -m home_ai generate
-PYTHONPATH=src python3.12 -m home_ai ingest
-PYTHONPATH=src python3.12 -m home_ai search "water bill" --user alex
+PYTHONPATH=src python3.12 -m hestia generate
+PYTHONPATH=src python3.12 -m hestia ingest
+PYTHONPATH=src python3.12 -m hestia search "water bill" --user alex
 ```
 
 Development checks (ruff, strict mypy, pytest), the same as CI:
@@ -58,35 +61,39 @@ make check
 Captured from the commands above on 2 December 2026.
 
 ```text
-$ python -m home_ai generate
+$ python -m hestia generate
 wrote 11 fictional documents to data/demo
 
-$ python -m home_ai ingest
+$ python -m hestia ingest
 added 11, updated 0, unchanged 0, 16 chunks; spaces: family, household, school, travel
 
-$ python -m home_ai ingest
+$ python -m hestia ingest
 added 0, updated 0, unchanged 11, 0 chunks; spaces: family, household, school, travel
 
-$ python -m home_ai search "school trip museum" --user sam
+$ python -m hestia search "school trip museum" --user sam
 1. [school] School trip authorisation  (school/school_trip_authorisation_ca.md, score 3.137)
-   Escola Pins Blaus (escola fictícia) Autorització de sortida: visita al museu de la ciència ...
+   Escola Pins Blaus (escola fictícia) Autorització de sortida: visita al museu de la ciència Data de la sortida: 18 de desembre de 2026. Sortida a les 9.00 i torn...
 2. [school] School calendar 2026-2027  (school/school_calendar_ca.md, score 1.102)
+   Escola Pins Blaus (escola fictícia) Calendari escolar del curs 2026-2027 Inici de curs: 8 de setembre de 2026. Vacances de Nadal: del 22 de desembre de 2026 al ...
 3. [school] School lunch fees  (school/school_lunch_fees_es.md, score 1.007)
+   Escola Pins Blaus (escuela ficticia) Comedor escolar: cuotas del curso 2026-2027 Cuota mensual del comedor: 132 euros. Día suelto: 8,20 euros. Las bajas del com...
 
-$ python -m home_ai search "school trip museum" --user alex
+$ python -m hestia search "school trip museum" --user alex
 1. [travel] Lisbon trip itinerary  (travel/trip_lisbon_itinerary_en.md, score 2.785)
+   Martin family trip to Lisbon (fictional itinerary) Outbound flight: 27 December 2026, departs 08:40, arrives 09:55 local time. Return flight: 2 January 2027, de...
 2. [family] Weekly family planning  (family/weekly_planning_en.md, score 0.674)
+   Martin household weekly planning (fictional) Monday: Alex cooks, Sam does the school run. Recycling bins go out at 20:00. Tuesday: swimming lesson at 18:00, Sam...
 
-$ python -m home_ai search "calendar" --user alex --space school
+$ python -m hestia search "calendar" --user alex --space school
 access denied: 'alex' cannot read: school
 
-$ python -m home_ai route "How much was the electricity bill in November?"
+$ python -m hestia route "How much was the electricity bill in November?"
 target: local
 needs search: yes
 - mentions household documents (bill)
 - private data stays local until the privacy layer exists
 
-$ python -m home_ai route "Explain how a heat pump works"
+$ python -m hestia route "Explain how a heat pump works"
 target: cloud
 needs search: no
 - asks for reasoning or writing (explain)
@@ -118,7 +125,7 @@ on the roadmap.
 ## Project layout
 
 ```text
-src/home_ai/
+src/hestia/
   fixtures.py        fictional Martin household documents
   router.py          local or cloud, with reasons
   cli.py             generate / ingest / search / route

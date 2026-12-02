@@ -1,6 +1,6 @@
 import pytest
 
-from home_ai.router import LONG_QUESTION_WORDS, Target, route
+from hestia.router import LONG_QUESTION_WORDS, Target, route
 
 
 @pytest.mark.parametrize(

@@ -7,18 +7,18 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from home_ai.fixtures import generate
-from home_ai.rag.access import DEMO_POLICY, AccessDeniedError, AccessPolicy
-from home_ai.rag.documents import iter_documents
-from home_ai.rag.index import DocumentIndex
-from home_ai.router import route
+from hestia.fixtures import generate
+from hestia.rag.access import DEMO_POLICY, AccessDeniedError, AccessPolicy
+from hestia.rag.documents import iter_documents
+from hestia.rag.index import DocumentIndex
+from hestia.router import route
 
 DEFAULT_DEMO_DIR = Path("data/demo")
-DEFAULT_DB = Path("data/home_ai.sqlite")
+DEFAULT_DB = Path("data/hestia.sqlite")
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="home_ai", description=__doc__)
+    parser = argparse.ArgumentParser(prog="hestia", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
     gen = sub.add_parser("generate", help="write the fictional demo documents")

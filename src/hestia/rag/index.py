@@ -8,9 +8,9 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
-from home_ai.rag.access import AccessPolicy
-from home_ai.rag.chunking import DEFAULT_MAX_CHARS, chunk_text
-from home_ai.rag.documents import Document
+from hestia.rag.access import AccessPolicy
+from hestia.rag.chunking import DEFAULT_MAX_CHARS, chunk_text
+from hestia.rag.documents import Document
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (

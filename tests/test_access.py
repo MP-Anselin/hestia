@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from home_ai.rag.access import DEMO_POLICY, AccessDeniedError, AccessPolicy
+from hestia.rag.access import DEMO_POLICY, AccessDeniedError, AccessPolicy
 
 
 def test_user_sees_only_granted_spaces() -> None:

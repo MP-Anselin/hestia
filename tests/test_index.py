@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from home_ai.rag.access import DEMO_POLICY, AccessDeniedError
-from home_ai.rag.documents import Document, iter_documents
-from home_ai.rag.index import DocumentIndex, build_match_query
+from hestia.rag.access import DEMO_POLICY, AccessDeniedError
+from hestia.rag.documents import Document, iter_documents
+from hestia.rag.index import DocumentIndex, build_match_query
 
 
 def test_match_query_quotes_terms_and_drops_stopwords() -> None:

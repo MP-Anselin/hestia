@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from home_ai.fixtures import DOCUMENTS, generate
+from hestia.fixtures import DOCUMENTS, generate
 
 
 def test_generate_writes_one_file_per_document(tmp_path: Path) -> None:

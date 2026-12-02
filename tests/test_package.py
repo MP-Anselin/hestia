@@ -1,5 +1,5 @@
-import home_ai
+import hestia
 
 
 def test_version_is_set() -> None:
-    assert home_ai.__version__ == "0.1.0"
+    assert hestia.__version__ == "0.1.0"

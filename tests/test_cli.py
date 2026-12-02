@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from home_ai.cli import main
+from hestia.cli import main
 
 
 def test_end_to_end_generate_ingest_search(

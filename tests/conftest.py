@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from home_ai.fixtures import generate
-from home_ai.rag.documents import iter_documents
-from home_ai.rag.index import DocumentIndex
+from hestia.fixtures import generate
+from hestia.rag.documents import iter_documents
+from hestia.rag.index import DocumentIndex
 
 
 @pytest.fixture
