@@ -18,3 +18,8 @@ test:
 	$(PYTHON) -m pytest
 
 check: lint typecheck test
+
+demo:
+	$(PYTHON) -m home_ai generate
+	$(PYTHON) -m home_ai ingest
+	$(PYTHON) -m home_ai search "water bill" --user alex
